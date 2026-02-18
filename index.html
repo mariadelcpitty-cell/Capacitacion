@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inducción a la Robótica - Escuela Puente Blanco</title>
+    <!-- Fuentes de Google para un diseño moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Estilos Generales y Variables */
+        :root {
+            --primary-color: #004aad; /* Azul institucional fuerte */
+            --secondary-color: #ff8c00; /* Naranja para llamadas a la acción */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --border-radius: 12px;
+            --success-color: #28a745;
+            --math-color: #9c27b0; /* Color distintivo para matemáticas */
+            --science-color: #4caf50; /* Color distintivo para ciencias */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Encabezado Principal (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), #002a60);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Elemento decorativo de fondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            background-color: #e67e00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 140, 0, 0.6);
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sección de Metas Pedagógicas */
+        .pedagogy-section {
+            background: var(--card-bg);
+            border-left: 6px solid var(--primary-color);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: -50px; /* Efecto de superposición */
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .pedagogy-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pedagogy-box {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #eef5ff;
+            border-radius: 8px;
+            border: 1px solid #dcecfb;
+        }
+
+        .pedagogy-label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .pedagogy-content {
+            font-size: 1.1rem;
+            color: #222;
+        }
+
+        /* ESTILOS NUEVOS: Sección de Fundamentos */
+        .fundamentals-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: flex-start;
+        }
+
+        .fundamentals-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .fundamentals-text h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .definition-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .definition-card.highlight {
+            border-left-color: #28a745; /* Verde para destacar la conexión */
+            background-color: #f8fff9;
+        }
+
+        .definition-card h3 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        /* Contenedor del Video/Enlace */
+        .video-wrapper {
+            flex: 1;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            border: 1px solid #eef2f5;
+        }
+        
+        .video-placeholder {
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        /* Títulos de Sección */
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+
+        /* Estilos Curriculares */
+        .curriculum-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .curriculum-card {
+            display: flex;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s;
+            border-left: 5px solid transparent;
+        }
+        
+        .curriculum-card:hover {
+            transform: translateX(10px);
+        }
+
+        .curriculum-card.math { border-left-color: #e74c3c; }
+        .curriculum-card.spanish { border-left-color: #f1c40f; }
+        .curriculum-card.science { border-left-color: #27ae60; }
+
+        .curr-icon {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            min-width: 120px;
+        }
+
+        .curriculum-card.math .curr-icon { background: #e74c3c; }
+        .curriculum-card.spanish .curr-icon { background: #f1c40f; }
+        .curriculum-card.science .curr-icon { background: #27ae60; }
+
+        .curr-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .curr-content h3 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .curr-badges {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            background: #f0f4f8;
+            color: #555;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .curr-desc {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .curr-relation {
+            background: #fdfdfd;
+            border: 1px dashed #ddd;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .curr-relation strong {
+            color: var(--primary-color);
+        }
+
+        /* ESTILOS DEL SIMULADOR INTEGRADO */
+        .workshop-section {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+            border: 2px solid #e0e0e0;
+            scroll-margin-top: 20px;
+        }
+        
+        /* CINTILLA INFORMATIVA */
+        .info-ribbon {
+            background: #fff8e1; /* Amarillo muy suave */
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .info-ribbon i {
+            font-size: 1.5rem;
+            color: #ffb300;
+            margin-top: 3px;
+        }
+        
+        .info-ribbon-content h4 {
+            color: #795548;
+            margin-bottom: 5px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .info-ribbon-content p {
+            font-size: 0.95rem;
+            color: #5d4037;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Temas por materia */
+        .math-theme {
+            border-color: var(--math-color);
+            border-left: 6px solid var(--math-color);
+        }
+        .math-ribbon {
+            background: #f3e5f5; 
+            border-left-color: #ab47bc;
+        }
+        .math-ribbon i { color: #ab47bc; }
+        .math-ribbon .info-ribbon-content h4 { color: #6a1b9a; }
+        .math-ribbon .info-ribbon-content p { color: #4a148c; }
+
+        .science-theme {
+            border-color: var(--science-color);
+            border-left: 6px solid var(--science-color);
+        }
+        .science-ribbon {
+            background: #e8f5e9; 
+            border-left-color: #66bb6a;
+        }
+        .science-ribbon i { color: #66bb6a; }
+        .science-ribbon .info-ribbon-content h4 { color: #2e7d32; }
+        .science-ribbon .info-ribbon-content p { color: #1b5e20; }
+
+        .sim-interface {
+            display: grid;
+            grid-template-columns: 240px 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .sim-col h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        /* Botones de Bloques - Diseño Compacto */
+        .sim-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sim-btn:hover { transform: scale(1.02); }
+        .sim-btn i { margin-right: 8px; width: 20px; text-align: center; font-size: 1rem; }
+
+        /* Colores de Bloques */
+        .color-boy { background-color: #4c97ff; } 
+        .color-girl { background-color: #e91e63; } 
+        .color-math-move { background-color: #2196f3; } 
+        .color-math-turn { background-color: #9c27b0; } 
+        .color-sci-action { background-color: #4caf50; }
+        .color-wait { background-color: #ffab19; } 
+        .color-reset { background-color: #ff6666; margin-top: 20px; justify-content: center;}
+
+        /* Área de Programa */
+        .program-list {
+            background: white;
+            border: 2px dashed #ccc;
+            height: 350px;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow-y: auto;
+        }
+
+        .program-block {
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            border-left: 4px solid rgba(0,0,0,0.2);
+            flex-shrink: 0; /* Evita que se encojan */
+        }
+
+        /* Estilo para los inputs editables */
+        .block-input {
+            border: none;
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-left: 8px;
+            font-size: 0.85rem;
+            color: #333;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .block-input-small {
+            width: 60px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .block-input:focus {
+            background: #fff;
+            box-shadow: 0 0 0 2px #ffeb3b;
+        }
+
+        .btn-run-sim {
+            width: 100%;
+            padding: 12px;
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #218838;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-run-sim:hover { transform: translateY(2px); box-shadow: 0 2px 0 #218838; }
+
+        /* Escenario Mejorado */
+        .stage {
+            background: #eef9ff;
+            border: 4px solid #333;
+            border-radius: 12px;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            background-image: linear-gradient(to bottom, #eef9ff 70%, #8bc34a 70%); 
+        }
+        
+        /* Escenario Matemático (Canvas) */
+        .stage-math {
+            background: #fff;
+            border: 4px solid #9c27b0;
+            border-radius: 12px;
+            height: 350px;
+            position: relative;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, #f0f0f0 1px, transparent 1px),
+                              linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+        }
+
+        /* Escenario Ciencias */
+        .stage-science {
+            background: #e0f7fa;
+            border: 4px solid #4caf50;
+            border-radius: 12px;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Personajes SVG - POSICIONAMIENTO CORREGIDO (Extremos) */
+        .character {
+            position: absolute;
+            bottom: 20px; 
+            width: 120px; /* Tamaño */
+            height: auto;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2)); 
+            transition: transform 0.3s;
+            background: transparent;
+        }
+
+        /* POSICIONAMIENTO FIJO A LOS LADOS */
+        .char-boy {
+            left: 5%; /* Totalmente a la izquierda */
+        }
+
+        .char-girl {
+            right: 5%; /* Totalmente a la derecha */
+            transform: scaleX(-1); /* Espejo */
+        }
+
+        /* Burbujas de diálogo - Alineadas con los personajes */
+        .bubble {
+            position: absolute;
+            background: white;
+            border: 3px solid #333;
+            border-radius: 15px;
+            padding: 12px;
+            font-size: 0.9rem;
+            bottom: 180px;
+            min-width: 100px;
+            max-width: 160px;
+            display: none;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+            z-index: 10;
+            text-align: center;
+        }
+        
+        .bubble-left { left: 5%; }
+        .bubble-left::after {
+            content: ''; position: absolute; bottom: -15px; left: 30px;
+            border-width: 15px 15px 0; border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .bubble-right { right: 5%; }
+        .bubble-right::after {
+            content: ''; position: absolute; bottom: -15px; right: 30px;
+            border-width: 15px 15px 0; border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+
+        .bubble-text { color: #333; font-weight: bold; line-height: 1.3; }
+
+        /* Elementos Ciencias */
+        .plant-emoji {
+            font-size: 8rem;
+            transition: all 0.5s;
+        }
+        .sci-status {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #2e7d32;
+            background: rgba(255,255,255,0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        /* Cuadrícula de Simuladores */
+        .simulators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: #f0f4f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            transition: background 0.3s;
+        }
+
+        .card:hover .icon-wrapper {
+            background: #fff3e0;
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        .card:hover i {
+            color: var(--secondary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--text-color);
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-card:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Call to Action Final */
+        .cta-footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+        }
+
+        .cta-footer h2 {
+            margin-bottom: 15px;
+        }
+
+        .cta-footer p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Pie de página */
+        footer {
+            background: #222;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .pedagogy-section { padding: 25px; margin-top: -30px; }
+            .curriculum-card { flex-direction: column; }
+            .curr-icon { width: 100%; padding: 20px; }
+            .fundamentals-section { flex-direction: column; }
+            .sim-interface { grid-template-columns: 1fr; } /* Apilar simulador en móvil */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="hero">
+        <h1>Explorando el Futuro en el Aula</h1>
+        <p>Inducción interactiva para el personal docente de la Escuela Puente Blanco sobre el uso de la robótica y el pensamiento computacional en la educación primaria.</p>
+        
+        <!-- Nombre de la Facilitadora Agregado -->
+        <p style="margin-top: -10px; margin-bottom: 40px; font-weight: 600; font-size: 1.2rem; color: #ffd54f;">
+            <i class="fas fa-chalkboard-teacher"></i> Facilitadora: Betzaida Miranda
+        </p>
+
+        <div class="btn-container">
+            <a href="#fundamentos" class="btn-main">Comenzar Inducción <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Sección Pedagógica (Siempre visible al inicio para contexto) -->
+        <section class="pedagogy-section">
+            <h2><i class="fas fa-bullseye"></i> Estructura del Aprendizaje</h2>
+            <p style="margin-bottom: 25px; color: #555;">Antes de ver herramientas, definamos nuestra meta. La tecnología no reemplaza al docente; le da superpoderes.</p>
+            
+            <div class="pedagogy-box">
+                <span class="pedagogy-label">Objetivo de Aprendizaje</span>
+                <div class="pedagogy-content">Capacitar a los docentes en los fundamentos de la robótica educativa y el pensamiento computacional para facilitar su integración práctica en los programas de estudio.</div>
+            </div>
+            
+            <div class="pedagogy-box">
+                <span class="pedagogy-label">Indicador de logro</span>
+                <div class="pedagogy-content">Emplea simuladores de programación por bloques y entornos virtuales mediante la creación de una secuencia didáctica interactiva en la computadora.</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Fundamentos y Definiciones -->
+        <div id="fundamentos" class="fundamentals-section">
+            <div class="fundamentals-text">
+                <h2><i class="fas fa-brain"></i> Fundamentos Básicos</h2>
+                <p style="margin-bottom: 25px;">Para enseñar robótica, primero debemos desmitificarla. No se trata de construir máquinas complejas, sino de desarrollar una nueva forma de pensar.</p>
+                
+                <div class="definition-card">
+                    <h3>¿Qué es la Robótica Educativa?</h3>
+                    <p>Es un sistema de enseñanza interdisciplinaria que permite a los estudiantes desarrollar habilidades STEM (Ciencia, Tecnología, Ingeniería y Matemáticas) mientras diseñan y programan soluciones a problemas reales.</p>
+                </div>
+
+                <div class="definition-card">
+                    <h3>¿Qué es el Pensamiento Computacional?</h3>
+                    <p>Es el proceso mental que nos permite formular problemas y sus soluciones de manera que una computadora (o un humano) pueda ejecutarlos. Incluye: descomponer problemas, reconocer patrones y pensar en algoritmos (paso a paso).</p>
+                </div>
+
+                <div class="definition-card highlight">
+                    <h3><i class="fas fa-link"></i> ¿Por qué usamos Simuladores? (Hardware vs. Software)</h3>
+                    <p>Un robot tiene dos partes esenciales: el <strong>Hardware</strong> (cuerpo, motores, sensores) y el <strong>Software</strong> (el código o "cerebro").</p>
+                    <p style="margin-top: 10px;">En este taller estamos entrenando el <strong>Software</strong>. Si no sabemos dar instrucciones lógicas (código), el robot más costoso no se moverá. El simulador nos permite cometer errores y aprender la lógica "gratis" antes de pasar a construir equipos físicos.</p>
+                </div>
+            </div>
+            
+            <!-- Video Ilustrativo de Introducción (Reemplazado por Link Directo) -->
+            <div class="video-wrapper">
+                <div class="video-placeholder">
+                    <i class="fab fa-youtube" style="font-size: 5rem; color: #ff0000; margin-bottom: 20px;"></i>
+                    <h3 style="color: #333; margin-bottom: 10px; font-size: 1.5rem;">Introducción a la Robótica Educativa</h3>
+                    <p style="color: #666; margin-bottom: 30px; max-width: 600px;">Este recurso audiovisual explica los conceptos fundamentales y el impacto pedagógico de la robótica en el nivel primario.</p>
+                    <a href="https://www.youtube.com/watch?v=V6YpEmbTvV0" target="_blank" class="btn-main" style="background-color: #ff0000; color: white; display: inline-flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-play"></i> Ver Video en YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: Integración Curricular MEDUCA -->
+        <h2 class="section-title"><i class="fas fa-book-open"></i> Vinculación Curricular MEDUCA</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 40px auto; color: #666;">¿Cómo encaja esto en mi planificación diaria? Ejemplos prácticos por materia.</p>
+
+        <div class="curriculum-container">
+            
+            <!-- Ejemplo Español -->
+            <div class="curriculum-card spanish">
+                <div class="curr-icon"><i class="fas fa-pen-fancy"></i></div>
+                <div class="curr-content">
+                    <h3>Cuentos Interactivos y Narración</h3>
+                    <div class="curr-badges">
+                        <span class="badge">Español</span>
+                        <span class="badge">1° - 3° Grado</span>
+                    </div>
+                    <div class="curr-desc">
+                        Los estudiantes crean una versión digital de un cuento leído en clase, programando los diálogos y movimientos de los personajes.
+                    </div>
+                    <div class="curr-relation">
+                        <strong>Competencia Comunicativa:</strong> Fomenta la estructura narrativa (inicio, nudo, desenlace), la ortografía en los diálogos y la creatividad verbal.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo Matemáticas -->
+            <div class="curriculum-card math">
+                <div class="curr-icon"><i class="fas fa-shapes"></i></div>
+                <div class="curr-content">
+                    <h3>Geometría y Navegación Espacial</h3>
+                    <div class="curr-badges">
+                        <span class="badge">Matemáticas</span>
+                        <span class="badge">4° - 5° Grado</span>
+                    </div>
+                    <div class="curr-desc">
+                        Programar un robot virtual para dibujar figuras geométricas exactas. Deben calcular distancias (cm) y ángulos de giro (grados).
+                    </div>
+                    <div class="curr-relation">
+                        <strong>Competencia Lógico-Matemática:</strong> Aplicación práctica de perímetros, tipos de ángulos y propiedades de los polígonos regulares.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo Ciencias -->
+            <div class="curriculum-card science">
+                <div class="curr-icon"><i class="fas fa-leaf"></i></div>
+                <div class="curr-content">
+                    <h3>Sistemas Automatizados y Sensores</h3>
+                    <div class="curr-badges">
+                        <span class="badge">Ciencias Naturales</span>
+                        <span class="badge">6° Grado</span>
+                    </div>
+                    <div class="curr-desc">
+                        Simular un "Invernadero Inteligente" que active un ventilador si la temperatura sube, demostrando sistemas de control automático.
+                    </div>
+                    <div class="curr-relation">
+                        <strong>Competencia Científica y Tecnológica:</strong> Entender la relación causa-efecto en la naturaleza y el uso de tecnología para la conservación.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN TALLER PRÁCTICO 1: LENGUAJE -->
+        <section class="workshop-section" id="taller-espanol">
+            <h2 style="color: var(--primary-color); margin-bottom: 10px;"><i class="fas fa-theater-masks"></i> Taller Español: Programa un Diálogo</h2>
+            
+            <!-- CINTILLA INFORMATIVA: IMPACTO EMOCIONAL -->
+            <div class="info-ribbon">
+                <i class="fas fa-heart"></i>
+                <div class="info-ribbon-content">
+                    <h4>Impacto en el Estudiante</h4>
+                    <p>Al escuchar a sus personajes hablar con "su propia voz", el estudiante crea un <strong>vínculo emocional inmediato</strong>. La tecnología deja de ser fría y se convierte en una herramienta de expresión personal, motivándolos a escribir con mejor ortografía para que el robot "hable bien".</p>
+                </div>
+            </div>
+
+            <p><strong>Objetivo:</strong> Crear una breve conversación entre dos personajes utilizando secuencias lógicas.</p>
+            <p style="font-size: 0.9rem; color: #666;">Instrucciones: Elige quién habla (Niño o Niña), escribe el texto y presiona el botón ejecutar. <strong>¡Escucha cómo cobran vida!</strong></p>
+
+            <div class="sim-interface">
+                <!-- Columna 1: Caja de Herramientas -->
+                <div class="sim-col tools">
+                    <h3><i class="fas fa-users"></i> Personajes</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <span style="font-size:0.8rem; font-weight:bold; color:#0d47a1;">ACCIONES DEL NIÑO:</span>
+                        <button class="sim-btn color-boy" onclick="addCommand('dialogo1')">
+                            <i class="fas fa-comment"></i> El Niño dice...
+                        </button>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <span style="font-size:0.8rem; font-weight:bold; color:#c2185b;">ACCIONES DE LA NIÑA:</span>
+                        <button class="sim-btn color-girl" onclick="addCommand('dialogo2')">
+                            <i class="fas fa-comment"></i> La Niña dice...
+                        </button>
+                    </div>
+                    
+                    <span style="font-size:0.8rem; font-weight:bold; color:#666;">CONTROL:</span>
+                    <button class="sim-btn color-wait" onclick="addCommand('esperar')">
+                        <i class="fas fa-clock"></i> Esperar (1 seg)
+                    </button>
+
+                    <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px;">
+                        <button class="sim-btn color-reset" onclick="resetSim()">
+                            <i class="fas fa-trash-alt"></i> Borrar Todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Área de Programación -->
+                <div class="sim-col program">
+                    <h3><i class="fas fa-code"></i> Guion (Algoritmo)</h3>
+                    <div id="program-list" class="program-list">
+                        <p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">
+                            Tu guion está vacío.<br>
+                            Añade bloques de diálogo.
+                        </p>
+                    </div>
+                    <button class="btn-run-sim" onclick="runSimulation()">
+                        <i class="fas fa-play"></i> EJECUTAR HISTORIA (CON AUDIO)
+                    </button>
+                </div>
+
+                <!-- Columna 3: Escenario -->
+                <div class="sim-col stage-container">
+                    <h3><i class="fas fa-video"></i> Escenario</h3>
+                    <div class="stage">
+                        <!-- Personaje Niño (SVG Integrado) -->
+                        <svg class="character char-boy" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20,150 L20,110 Q20,90 50,90 Q80,90 80,110 L80,150 Z" fill="#4c97ff"/>
+                          <rect x="40" y="80" width="20" height="20" fill="#f9c9b6"/>
+                          <circle cx="50" cy="50" r="35" fill="#f9c9b6"/>
+                          <path d="M15,50 Q15,10 50,10 Q85,10 85,50 L85,40 Q85,5 50,5 Q15,5 15,40 Z" fill="#333"/>
+                          <circle cx="35" cy="50" r="3" fill="#333"/>
+                          <circle cx="65" cy="50" r="3" fill="#333"/>
+                          <path d="M35,65 Q50,75 65,65" stroke="#333" stroke-width="2" fill="none"/>
+                        </svg>
+                        <div id="bubble1" class="bubble bubble-left">
+                            <span id="text1" class="bubble-text">...</span>
+                        </div>
+
+                        <!-- Personaje Niña (SVG Integrado) -->
+                        <svg class="character char-girl" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20,150 L10,110 Q20,90 50,90 Q80,90 90,110 L80,150 Z" fill="#e91e63"/>
+                          <rect x="40" y="80" width="20" height="20" fill="#f9c9b6"/>
+                          <circle cx="50" cy="50" r="35" fill="#f9c9b6"/>
+                          <path d="M10,50 Q10,0 50,0 Q90,0 90,50 L90,100 Q90,110 70,100 L70,50 Q70,10 50,10 Q30,10 30,50 L30,100 Q30,110 10,100 Z" fill="#5d4037"/>
+                          <circle cx="35" cy="50" r="3" fill="#333"/>
+                          <circle cx="65" cy="50" r="3" fill="#333"/>
+                          <path d="M35,65 Q50,75 65,65" stroke="#333" stroke-width="2" fill="none"/>
+                        </svg>
+                        <div id="bubble2" class="bubble bubble-right">
+                            <span id="text2" class="bubble-text">...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN TALLER PRÁCTICO 2: MATEMÁTICAS (6°) -->
+        <section class="workshop-section math-theme" id="taller-matematicas">
+            <h2 style="color: var(--math-color); margin-bottom: 10px;"><i class="fas fa-drafting-compass"></i> Taller Matemáticas (6°): Geometría Robotizada</h2>
+            
+            <!-- CINTILLA INFORMATIVA: APRENDIZAJE SIGNIFICATIVO -->
+            <div class="info-ribbon math-ribbon">
+                <i class="fas fa-lightbulb"></i>
+                <div class="info-ribbon-content">
+                    <h4>El Poder del Error Visible</h4>
+                    <p>En el papel, un error de cálculo es solo una mala nota. Aquí, el error se visualiza al instante (el cuadrado no cierra). Esto transforma la frustración en un <strong>reto lógico</strong>: "¿Por qué falló? ¿Qué ángulo debo ajustar?". El estudiante aprende haciendo y corrigiendo.</p>
+                </div>
+            </div>
+            
+            <div class="pedagogy-box" style="margin-bottom: 15px; border-left: 4px solid var(--math-color);">
+                <p><strong>Objetivo de Aprendizaje:</strong> Aplicar conceptos de geometría plana para trazar polígonos regulares mediante algoritmos.</p>
+                <p><strong>Indicador de logro:</strong> Calcula los ángulos de giro y distancias utilizando comandos de movimiento en un entorno simulado.</p>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: #666;">Reto: ¿Puedes programar al robot para dibujar un cuadrado perfecto? Pista: Todos los ángulos externos suman 360°.</p>
+
+            <div class="sim-interface">
+                <!-- Columna 1: Comandos Matemáticos -->
+                <div class="sim-col tools">
+                    <h3><i class="fas fa-calculator"></i> Comandos</h3>
+                    
+                    <button class="sim-btn color-math-move" onclick="addMathCommand('move')">
+                        <i class="fas fa-arrow-up"></i> Mover Adelante
+                    </button>
+
+                    <button class="sim-btn color-math-turn" onclick="addMathCommand('turn')">
+                        <i class="fas fa-redo"></i> Girar Derecha
+                    </button>
+                    
+                    <button class="sim-btn color-wait" onclick="addMathCommand('color')">
+                        <i class="fas fa-palette"></i> Cambiar Color
+                    </button>
+
+                    <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px;">
+                        <button class="sim-btn color-reset" onclick="resetMathSim()">
+                            <i class="fas fa-trash-alt"></i> Borrar Todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Secuencia Matemática -->
+                <div class="sim-col program">
+                    <h3><i class="fas fa-list-ol"></i> Secuencia</h3>
+                    <div id="math-program-list" class="program-list">
+                        <p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">
+                            Área de trabajo vacía.<br>
+                            Añade movimientos y giros.
+                        </p>
+                    </div>
+                    <button class="btn-run-sim" style="background-color: var(--math-color); box-shadow: 0 4px 0 #7b1fa2;" onclick="runMathSimulation()">
+                        <i class="fas fa-play"></i> DIBUJAR TRAZADO
+                    </button>
+                </div>
+
+                <!-- Columna 3: Plano Cartesiano (Canvas) -->
+                <div class="sim-col stage-container">
+                    <h3><i class="fas fa-border-all"></i> Plano de Dibujo</h3>
+                    <div class="stage-math">
+                        <canvas id="mathCanvas" width="300" height="340"></canvas>
+                    </div>
+                    <p style="font-size: 0.8rem; text-align: center; margin-top: 5px; color: #666;">El robot inicia en el centro mirando hacia arriba.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TALLER PRÁCTICO 3: CIENCIAS (3°) (NUEVO) -->
+        <section class="workshop-section science-theme" id="taller-ciencias">
+            <h2 style="color: var(--science-color); margin-bottom: 10px;"><i class="fas fa-seedling"></i> Taller Ciencias Naturales (3°): El Robot Jardinero</h2>
+            
+            <!-- CINTILLA INFORMATIVA: LÓGICA SECUENCIAL -->
+            <div class="info-ribbon science-ribbon">
+                <i class="fas fa-cogs"></i>
+                <div class="info-ribbon-content">
+                    <h4>Desarrollo de la Lógica Secuencial</h4>
+                    <p>Para que una planta crezca, los pasos deben ocurrir en un orden específico (Sembrar -> Regar -> Sol). Este ejercicio enseña a los niños que los algoritmos (y la naturaleza) requieren un <strong>orden estricto</strong> para funcionar, introduciendo el concepto de "depuración" cuando la planta no crece.</p>
+                </div>
+            </div>
+            
+            <div class="pedagogy-box" style="margin-bottom: 15px; border-left: 4px solid var(--science-color);">
+                <p><strong>Objetivo de Aprendizaje:</strong> Ordenar secuencialmente las etapas del ciclo vital de las plantas para comprender sus necesidades básicas.</p>
+                <p><strong>Indicador de logro:</strong> Ejecuta un algoritmo lineal representando el crecimiento de una planta mediante el uso correcto de comandos secuenciales.</p>
+            </div>
+            
+            <p style="font-size: 0.9rem; color: #666;">Reto: Ayuda al robot a cultivar una flor. ¡Cuidado con el orden! No puedes dar sol si no has sembrado la semilla.</p>
+
+            <div class="sim-interface">
+                <!-- Columna 1: Acciones de Jardinería -->
+                <div class="sim-col tools">
+                    <h3><i class="fas fa-tools"></i> Acciones</h3>
+                    
+                    <button class="sim-btn color-sci-action" onclick="addSciCommand('seed')">
+                        <i class="fas fa-circle"></i> 1. Sembrar Semilla
+                    </button>
+
+                    <button class="sim-btn color-math-move" onclick="addSciCommand('water')">
+                        <i class="fas fa-tint"></i> 2. Regar Agua
+                    </button>
+                    
+                    <button class="sim-btn color-wait" onclick="addSciCommand('sun')">
+                        <i class="fas fa-sun"></i> 3. Dar Luz Solar
+                    </button>
+
+                    <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px;">
+                        <button class="sim-btn color-reset" onclick="resetSciSim()">
+                            <i class="fas fa-trash-alt"></i> Reiniciar Cultivo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Algoritmo de Cultivo -->
+                <div class="sim-col program">
+                    <h3><i class="fas fa-clipboard-list"></i> Algoritmo</h3>
+                    <div id="sci-program-list" class="program-list">
+                        <p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">
+                            Maceta vacía.<br>
+                            Añade los pasos en orden.
+                        </p>
+                    </div>
+                    <button class="btn-run-sim" style="background-color: var(--science-color); box-shadow: 0 4px 0 #388e3c;" onclick="runSciSimulation()">
+                        <i class="fas fa-play"></i> CULTIVAR PLANTA
+                    </button>
+                </div>
+
+                <!-- Columna 3: Escenario de Crecimiento -->
+                <div class="sim-col stage-container">
+                    <h3><i class="fas fa-leaf"></i> Resultado</h3>
+                    <div class="stage-science">
+                        <div id="plant-display" class="plant-emoji">🪴</div>
+                        <div id="sci-status" class="sci-status">Esperando instrucciones...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE HERRAMIENTAS (Link Externos) -->
+        <h2 id="herramientas" class="section-title">
+            <i class="fas fa-laptop-code"></i> Simuladores Profesionales
+        </h2>
+        
+        <div class="simulators-grid">
+            <!-- Tarjeta Scratch -->
+            <div class="card">
+                <div class="icon-wrapper">
+                    <i class="fas fa-cat"></i>
+                </div>
+                <h3>Scratch</h3>
+                <p>El estándar mundial. Programación por bloques para crear historias, juegos y animaciones. Ideal para 1° a 3° grado.</p>
+                <a href="https://scratch.mit.edu/" target="_blank" class="btn-card">Abrir Simulador</a>
+            </div>
+
+            <!-- Tarjeta Tinkercad -->
+            <div class="card">
+                <div class="icon-wrapper">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3>Tinkercad Circuits</h3>
+                <p>Simula placas Arduino, luces LED y sensores de forma virtual. Perfecto para enseñar electricidad y lógica sin riesgos.</p>
+                <a href="https://www.tinkercad.com/circuits" target="_blank" class="btn-card">Abrir Simulador</a>
+            </div>
+
+            <!-- Tarjeta VEXcode VR -->
+            <div class="card">
+                <div class="icon-wrapper">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>VEXcode VR</h3>
+                <p>Un robot virtual navega por mapas 3D. Excelente para aplicar matemáticas (distancia, ángulos) en 4° a 6° grado.</p>
+                <a href="https://vr.vex.com/" target="_blank" class="btn-card">Abrir Simulador</a>
+            </div>
+
+            <!-- Tarjeta Open Roberta -->
+            <div class="card">
+                <div class="icon-wrapper">
+                    <i class="fas fa-cubes"></i>
+                </div>
+                <h3>Open Roberta Lab</h3>
+                <p>Entorno avanzado que soporta múltiples robots comerciales (mBot, EV3, Micro:bit) en un entorno simulado.</p>
+                <a href="https://lab.open-roberta.org/" target="_blank" class="btn-card">Abrir Simulador</a>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: Roles de Implementación -->
+        <section class="implementation-section" style="margin-bottom: 60px;">
+            <h2 class="section-title"><i class="fas fa-project-diagram"></i> Implementación Institucional</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px auto; color: #666;">La integración exitosa de la robótica educativa requiere un esfuerzo coordinado y roles definidos.</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                
+                <!-- MEDUCA -->
+                <div style="background: white; padding: 30px; border-radius: 12px; border-left: 5px solid #004aad; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: #004aad; margin-bottom: 15px;"><i class="fas fa-university"></i> MEDUCA</h3>
+                    <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Ente rector y normativo.</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Establece los lineamientos curriculares y competencias tecnológicas.</span>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Provee capacitación continua y seguimiento a los programas.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Director -->
+                <div style="background: white; padding: 30px; border-radius: 12px; border-left: 5px solid #ff8c00; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: #ff8c00; margin-bottom: 15px;"><i class="fas fa-user-tie"></i> Director</h3>
+                    <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Líder de gestión y recursos.</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Gestiona la adquisición de kits y habilita los espacios (laboratorios).</span>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Motiva al personal y supervisa la integración en la planificación.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Docentes -->
+                <div style="background: white; padding: 30px; border-radius: 12px; border-left: 5px solid #e91e63; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: #e91e63; margin-bottom: 15px;"><i class="fas fa-chalkboard-teacher"></i> Docentes</h3>
+                    <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Facilitadores del aprendizaje.</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Integran la robótica de forma transversal en sus materias (ABP).</span>
+                        </li>
+                        <li style="margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: #28a745; margin-top: 4px;"></i>
+                            <span style="font-size: 0.9rem;">Transforman el error en una oportunidad de aprendizaje activo.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Escuela Puente Blanco - Iniciativa de Innovación Tecnológica</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado para la capacitación docente.</p>
+    </footer>
+
+    <!-- Script para los Simuladores -->
+    <script>
+        // --- LÓGICA SIMULADOR ESPAÑOL (DIÁLOGO) ---
+        const programList = document.getElementById('program-list');
+        const bubble1 = document.getElementById('bubble1');
+        const bubble2 = document.getElementById('bubble2');
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        let isFirstBlock = true;
+
+        function speakText(text, gender) {
+            return new Promise(resolve => {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'es-ES';
+                    if (gender === 'boy') {
+                        utterance.pitch = 0.9;
+                        utterance.rate = 1;
+                    } else {
+                        utterance.pitch = 1.2;
+                        utterance.rate = 1.1;
+                    }
+                    utterance.onend = resolve;
+                    window.speechSynthesis.speak(utterance);
+                } else {
+                    setTimeout(resolve, 2000);
+                }
+            });
+        }
+
+        function addCommand(type) {
+            if(isFirstBlock) {
+                programList.innerHTML = '';
+                isFirstBlock = false;
+            }
+
+            const block = document.createElement('div');
+            block.className = 'program-block';
+            
+            if(type === 'dialogo1') {
+                block.style.backgroundColor = '#4c97ff';
+                block.innerHTML = `
+                    <i class="fas fa-child"></i> Niño dice: 
+                    <input type="text" class="block-input" placeholder="Escribe aquí..." onclick="event.stopPropagation()">
+                `;
+                block.dataset.type = 'boy';
+            } else if (type === 'dialogo2') {
+                block.style.backgroundColor = '#e91e63';
+                block.innerHTML = `
+                    <i class="fas fa-user-graduate"></i> Niña dice: 
+                    <input type="text" class="block-input" placeholder="Escribe aquí..." onclick="event.stopPropagation()">
+                `;
+                block.dataset.type = 'girl';
+            } else if (type === 'esperar') {
+                block.style.backgroundColor = '#ffab19';
+                block.innerHTML = '<i class="fas fa-clock"></i> Esperar 1 segundo';
+                block.dataset.type = 'wait';
+            }
+            
+            block.style.opacity = '0';
+            block.style.transform = 'translateY(10px)';
+            block.style.transition = 'all 0.3s';
+            programList.appendChild(block);
+            
+            setTimeout(() => {
+                block.style.opacity = '1';
+                block.style.transform = 'translateY(0)';
+            }, 50);
+
+            programList.scrollTop = programList.scrollHeight;
+        }
+
+        function resetSim() {
+            programList.innerHTML = '<p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">Tu guion está vacío.<br>Añade bloques de diálogo.</p>';
+            isFirstBlock = true;
+            bubble1.style.display = 'none';
+            bubble2.style.display = 'none';
+            window.speechSynthesis.cancel();
+        }
+
+        async function runSimulation() {
+            const blocks = document.querySelectorAll('#program-list .program-block');
+            if(blocks.length === 0) {
+                alert("¡El guion está vacío!");
+                return;
+            }
+
+            bubble1.style.display = 'none';
+            bubble2.style.display = 'none';
+            window.speechSynthesis.cancel();
+
+            for (let i = 0; i < blocks.length; i++) {
+                const block = blocks[i];
+                const type = block.dataset.type;
+
+                block.style.boxShadow = "0 0 0 3px #ffff00";
+                block.style.transform = "scale(1.02)";
+
+                if (type === 'boy') {
+                    const input = block.querySelector('input');
+                    const msg = input.value || "¡Hola!";
+                    text1.innerText = msg;
+                    bubble1.style.display = 'block';
+                    bubble2.style.display = 'none';
+                    await speakText(msg, 'boy');
+                    await wait(500);
+                    bubble1.style.display = 'none';
+                } else if (type === 'girl') {
+                    const input = block.querySelector('input');
+                    const msg = input.value || "¡Hola!";
+                    text2.innerText = msg;
+                    bubble2.style.display = 'block';
+                    bubble1.style.display = 'none';
+                    await speakText(msg, 'girl');
+                    await wait(500);
+                    bubble2.style.display = 'none';
+                } else if (type === 'wait') {
+                    await wait(1000);
+                }
+
+                block.style.boxShadow = "0 1px 3px rgba(0,0,0,0.15)";
+                block.style.transform = "scale(1)";
+                await wait(200);
+            }
+        }
+
+        // --- LÓGICA SIMULADOR MATEMÁTICAS (NUEVO) ---
+        const mathProgramList = document.getElementById('math-program-list');
+        const mathCanvas = document.getElementById('mathCanvas');
+        const ctx = mathCanvas ? mathCanvas.getContext('2d') : null;
+        let isFirstMathBlock = true;
+
+        // Configuración inicial del Canvas
+        function initCanvas() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, mathCanvas.width, mathCanvas.height);
+            drawRobotMarker(mathCanvas.width/2, mathCanvas.height/2, -90);
+        }
+
+        function drawRobotMarker(x, y, angleDeg) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate((angleDeg + 90) * Math.PI / 180);
+            ctx.beginPath();
+            ctx.moveTo(0, -10);
+            ctx.lineTo(8, 10);
+            ctx.lineTo(-8, 10);
+            ctx.closePath();
+            ctx.fillStyle = '#9c27b0';
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function addMathCommand(type) {
+            if(isFirstMathBlock) {
+                mathProgramList.innerHTML = '';
+                isFirstMathBlock = false;
+            }
+
+            const block = document.createElement('div');
+            block.className = 'program-block';
+            
+            if(type === 'move') {
+                block.style.backgroundColor = '#2196f3';
+                block.innerHTML = `
+                    <i class="fas fa-arrow-up"></i> Mover: 
+                    <input type="number" class="block-input block-input-small" value="50" onclick="event.stopPropagation()"> px
+                `;
+                block.dataset.type = 'move';
+            } else if (type === 'turn') {
+                block.style.backgroundColor = '#9c27b0';
+                block.innerHTML = `
+                    <i class="fas fa-redo"></i> Girar Der: 
+                    <input type="number" class="block-input block-input-small" value="90" onclick="event.stopPropagation()"> grados
+                `;
+                block.dataset.type = 'turn';
+            } else if (type === 'color') {
+                block.style.backgroundColor = '#ff9800';
+                block.innerHTML = `
+                    <i class="fas fa-palette"></i> Color: 
+                    <select class="block-input" style="width:80px;" onclick="event.stopPropagation()">
+                        <option value="black">Negro</option>
+                        <option value="red">Rojo</option>
+                        <option value="blue">Azul</option>
+                    </select>
+                `;
+                block.dataset.type = 'color';
+            }
+            
+            block.style.opacity = '0';
+            block.style.transform = 'translateY(10px)';
+            block.style.transition = 'all 0.3s';
+            mathProgramList.appendChild(block);
+            
+            setTimeout(() => {
+                block.style.opacity = '1';
+                block.style.transform = 'translateY(0)';
+            }, 50);
+            mathProgramList.scrollTop = mathProgramList.scrollHeight;
+        }
+
+        function resetMathSim() {
+            mathProgramList.innerHTML = '<p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">Área de trabajo vacía.<br>Añade movimientos y giros.</p>';
+            isFirstMathBlock = true;
+            initCanvas();
+        }
+
+        async function runMathSimulation() {
+            const blocks = document.querySelectorAll('#math-program-list .program-block');
+            if(blocks.length === 0) {
+                alert("¡No hay instrucciones matemáticas!");
+                return;
+            }
+
+            ctx.clearRect(0, 0, mathCanvas.width, mathCanvas.height);
+            let x = mathCanvas.width / 2;
+            let y = mathCanvas.height / 2;
+            let angle = -90;
+            let currentColor = "black";
+
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ccc";
+            ctx.fill();
+
+            for (let i = 0; i < blocks.length; i++) {
+                const block = blocks[i];
+                const type = block.dataset.type;
+
+                block.style.boxShadow = "0 0 0 3px #ffff00";
+                
+                if (type === 'move') {
+                    const dist = parseInt(block.querySelector('input').value) || 0;
+                    const rad = angle * Math.PI / 180;
+                    const newX = x + dist * Math.cos(rad);
+                    const newY = y + dist * Math.sin(rad);
+
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(newX, newY);
+                    ctx.strokeStyle = currentColor;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    x = newX;
+                    y = newY;
+                } else if (type === 'turn') {
+                    const deg = parseInt(block.querySelector('input').value) || 0;
+                    angle += deg;
+                } else if (type === 'color') {
+                    currentColor = block.querySelector('select').value;
+                }
+
+                await wait(500);
+                block.style.boxShadow = "none";
+            }
+            
+            drawRobotMarker(x, y, angle);
+        }
+
+        // --- LÓGICA SIMULADOR CIENCIAS (NUEVO) ---
+        const sciProgramList = document.getElementById('sci-program-list');
+        const plantDisplay = document.getElementById('plant-display');
+        const sciStatus = document.getElementById('sci-status');
+        let isFirstSciBlock = true;
+
+        function addSciCommand(type) {
+            if(isFirstSciBlock) {
+                sciProgramList.innerHTML = '';
+                isFirstSciBlock = false;
+            }
+
+            const block = document.createElement('div');
+            block.className = 'program-block';
+            
+            if(type === 'seed') {
+                block.style.backgroundColor = '#795548'; // Marrón tierra
+                block.innerHTML = '<i class="fas fa-circle"></i> Sembrar Semilla';
+                block.dataset.type = 'seed';
+            } else if (type === 'water') {
+                block.style.backgroundColor = '#2196f3'; // Azul agua
+                block.innerHTML = '<i class="fas fa-tint"></i> Regar Agua';
+                block.dataset.type = 'water';
+            } else if (type === 'sun') {
+                block.style.backgroundColor = '#ff9800'; // Naranja sol
+                block.innerHTML = '<i class="fas fa-sun"></i> Dar Luz Solar';
+                block.dataset.type = 'sun';
+            }
+            
+            block.style.opacity = '0';
+            block.style.transform = 'translateY(10px)';
+            block.style.transition = 'all 0.3s';
+            sciProgramList.appendChild(block);
+            
+            setTimeout(() => {
+                block.style.opacity = '1';
+                block.style.transform = 'translateY(0)';
+            }, 50);
+            sciProgramList.scrollTop = sciProgramList.scrollHeight;
+        }
+
+        function resetSciSim() {
+            sciProgramList.innerHTML = '<p style="color:#aaa; text-align:center; padding-top:120px; font-size:0.85rem;">Maceta vacía.<br>Añade los pasos en orden.</p>';
+            isFirstSciBlock = true;
+            plantDisplay.innerText = "🪴"; // Maceta vacía
+            sciStatus.innerText = "Esperando instrucciones...";
+            sciStatus.style.color = "#2e7d32";
+        }
+
+        async function runSciSimulation() {
+            const blocks = document.querySelectorAll('#sci-program-list .program-block');
+            if(blocks.length === 0) {
+                alert("¡No hay instrucciones de cultivo!");
+                return;
+            }
+
+            // Reiniciar visual
+            plantDisplay.innerText = "🪴";
+            sciStatus.innerText = "Ejecutando algoritmo...";
+            
+            let stage = 0; // 0: nada, 1: semilla, 2: agua, 3: sol (fin)
+            let failed = false;
+
+            for (let i = 0; i < blocks.length; i++) {
+                const block = blocks[i];
+                const type = block.dataset.type;
+
+                // Resaltar
+                block.style.boxShadow = "0 0 0 3px #ffff00";
+                
+                // Lógica de validación secuencial
+                if (type === 'seed') {
+                    if (stage === 0) {
+                        stage = 1;
+                        sciStatus.innerText = "Sembrando semilla...";
+                        await wait(500);
+                        plantDisplay.innerText = "🌱"; // Brote pequeño
+                    } else {
+                        failed = true;
+                        sciStatus.innerText = "¡Error! Ya hay algo plantado.";
+                    }
+                } else if (type === 'water') {
+                    if (stage === 1) {
+                        stage = 2;
+                        sciStatus.innerText = "Regando planta...";
+                        await wait(500);
+                        plantDisplay.innerText = "🌿"; // Planta creciendo
+                    } else if (stage === 0) {
+                        failed = true;
+                        sciStatus.innerText = "¡Error! No puedes regar sin semilla.";
+                    } else {
+                        // Regar de nuevo está bien, no falla pero no avanza
+                        sciStatus.innerText = "Regando más...";
+                    }
+                } else if (type === 'sun') {
+                    if (stage === 2) {
+                        stage = 3;
+                        sciStatus.innerText = "Recibiendo luz solar...";
+                        await wait(500);
+                        plantDisplay.innerText = "🌻"; // Flor final!
+                    } else {
+                        failed = true;
+                        sciStatus.innerText = "¡Error! La planta aún no está lista para el sol.";
+                        plantDisplay.innerText = "🥀"; // Planta marchita
+                    }
+                }
+
+                await wait(800);
+                block.style.boxShadow = "none";
+
+                if (failed) {
+                    sciStatus.style.color = "red";
+                    break; 
+                }
+            }
+
+            if (!failed && stage === 3) {
+                sciStatus.innerText = "¡Éxito! Algoritmo correcto.";
+                sciStatus.style.color = "#2e7d32";
+            } else if (!failed) {
+                sciStatus.innerText = "Incompleto. Faltan pasos.";
+                sciStatus.style.color = "#ff9800";
+            }
+        }
+
+        function wait(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        window.onload = function() {
+            initCanvas();
+        };
+    </script>
+
+</body>
+</html>
